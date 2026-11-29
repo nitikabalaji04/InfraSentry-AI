@@ -107,3 +107,49 @@ API Documentation: http://127.0.0.1:8000/docs
 Successfully integrated the frontend, backend and database into a functional infrastructure security scanning application. The application supports configuration file analysis, security report visualization and scan record management through a unified dashboard.
 
 The current security scanner uses preliminary rule-based detection and does not guarantee that a configuration is completely secure.
+
+## Phase 1 – Day 13: UI/UX Enhancement and Performance Optimization
+
+### UI/UX Improvements
+
+- Enhanced the cybersecurity dashboard while retaining the existing dark theme.
+- Improved typography, spacing, alignment and colour consistency.
+- Added quick navigation for Overview, New Scan and Scan History.
+- Enhanced security statistics cards with colour-coded risk indicators.
+- Improved file upload controls and scan history table presentation.
+- Added responsive layouts for desktop, tablet and mobile screens.
+- Improved keyboard accessibility and reduced-motion support.
+
+### Performance and Code Optimization
+
+- Replaced external Google Fonts with system fonts to eliminate external font requests.
+- Introduced reusable CSS variables for easier maintenance.
+- Updated dashboard refresh logic to reduce unnecessary backend health-check requests.
+- Retained existing backend APIs and database integration without introducing additional dependencies.
+
+### Responsive Design Testing
+
+| Screen type | Result |
+|---|---|
+| Desktop | Verified |
+| Tablet | Verified |
+| Mobile | Verified |
+| Laptop | Not separately tested |
+
+### Challenges and Solutions
+
+1. **JSX syntax error:** Resolved by replacing the incomplete App.jsx file with the complete source code.
+2. **Duplicate Vite process:** Resolved by using the existing frontend development server.
+3. **Missing dashboard styling:** The original CSS was accidentally replaced during the enhancement process. Restored the original CSS from Git and combined it with the new enhancement styles.
+
+### Testing Results
+
+- Dashboard loads successfully.
+- Backend connection is displayed correctly.
+- Existing database records and security statistics are retrieved successfully.
+- Responsive layouts were visually verified.
+- Detailed performance benchmarking and individual regression tests were not conducted separately.
+
+### Outcome
+
+InfraSentry AI now provides an enhanced, responsive and user-friendly interface while retaining its existing infrastructure security scanning and database management features.
