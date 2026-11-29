@@ -32,22 +32,26 @@ function App() {
   const submitting = useRef(false);
 
   // Fetch dashboard data from backend
-  const refreshDashboard = useCallback(async () => {
+  const refreshDashboard = useCallback(async (verifyHealth = true) => {
     setHistoryLoading(true);
     setHistoryError("");
 
     try {
-      const health = await checkHealth();
-      setConnected(health.status === "healthy");
+      if (verifyHealth) {
+        const health = await checkHealth();
+        setConnected(health.status === "healthy");
+      }
 
       const [summaryData, scanData] = await Promise.all([
         getSummary(),
         getScans(),
       ]);
 
+      setConnected(true);
       setSummary(summaryData);
       setScans(scanData.scans || []);
     } catch {
+      setConnected(false);
       setHistoryError(
         "Unable to load dashboard data. Check the backend connection."
       );
@@ -59,6 +63,12 @@ function App() {
   useEffect(() => {
     refreshDashboard();
   }, [refreshDashboard]);
+
+  useEffect(() => {
+    if (result) {
+      document.getElementById("scan-report")?.scrollIntoView({ block: "start" });
+    }
+  }, [result]);
 
   // Handle file selection
   function handleFileChange(event) {
@@ -122,7 +132,7 @@ function App() {
         fileInput.current.value = "";
       }
 
-      await refreshDashboard();
+      await refreshDashboard(false);
     } catch (err) {
       setError(err.message || "Unable to complete the scan.");
     } finally {
@@ -175,7 +185,7 @@ function App() {
       );
 
       setSuccess("Scan record updated successfully.");
-      await refreshDashboard();
+      await refreshDashboard(false);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -203,7 +213,7 @@ function App() {
       );
 
       setSuccess("Scan record deleted successfully.");
-      await refreshDashboard();
+      await refreshDashboard(false);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -228,12 +238,18 @@ function App() {
         </div>
       </header>
 
+      <nav className="quick-nav" aria-label="Dashboard navigation">
+        <a href="#overview">Overview</a>
+        <a href="#new-scan">New Scan</a>
+        <a href="#scan-history">Scan History</a>
+      </nav>
+
       <main>
-        <div className="section-heading">
+        <div className="section-heading" id="overview">
           <h2>Security Overview</h2>
           <button
             className="secondary-button"
-            onClick={refreshDashboard}
+            onClick={() => refreshDashboard()}
             disabled={historyLoading || loading || busy}
           >
             Refresh
@@ -262,14 +278,14 @@ function App() {
           </div>
         </div>
 
-        <section className="panel">
+        <section className="panel" id="new-scan">
           <h2>New Security Scan</h2>
           <p className="muted">
             Upload a Dockerfile or Terraform configuration
             to identify potential security issues.
           </p>
 
-          <form onSubmit={handleUpload}>
+          <form onSubmit={handleUpload} aria-busy={loading}>
             <div className="upload-area">
               <h3>Upload Configuration</h3>
               <p>Dockerfile or .tf • Maximum 2 MB</p>
@@ -277,6 +293,7 @@ function App() {
               <input
                 ref={fileInput}
                 type="file"
+                aria-label="Choose a Dockerfile or Terraform configuration"
                 onChange={handleFileChange}
                 disabled={loading || busy}
               />
@@ -311,7 +328,7 @@ function App() {
         </section>
 
         {result && (
-          <section className="panel">
+          <section className="panel" id="scan-report">
             <div className="section-heading">
               <h2>Security Scan Report</h2>
               <button
@@ -362,14 +379,14 @@ function App() {
           </section>
         )}
 
-        <section className="panel">
+        <section className="panel" id="scan-history">
           <h2>Scan History</h2>
           <p className="muted">
             Previous security reports stored in the database.
           </p>
 
           {historyLoading ? (
-            <p>Loading scan history...</p>
+            <p role="status">Loading scan history...</p>
           ) : historyError ? (
             <div className="message error">
               {historyError}
@@ -380,7 +397,7 @@ function App() {
               file to get started.
             </div>
           ) : (
-            <div className="table-wrapper">
+            <div className="table-wrapper" tabIndex={0} role="region" aria-label="Scan history table">
               <table>
                 <thead>
                   <tr>

@@ -1,4 +1,4 @@
-#root {
+﻿#root {
   width: 100%;
   min-height: 100vh;
 }
@@ -462,5 +462,376 @@ footer {
 
   .primary-button {
     width: 100%;
+  }
+}
+
+/* =========================================
+   DAY 13 - UI/UX ENHANCEMENTS
+   ========================================= */
+
+body {
+  background:
+    radial-gradient(
+      ellipse at top right,
+      #10253b 0%,
+      transparent 45%
+    ),
+    var(--background);
+}
+
+.dashboard {
+  max-width: 1440px;
+  padding: 36px 48px;
+}
+
+main,
+.panel {
+  min-width: 0;
+}
+
+/* Enhanced header */
+
+.header {
+  padding: 24px 28px;
+  background: #0f1829;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: clamp(28px, 4vw, 42px);
+}
+
+.status {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Enhanced statistics cards */
+
+.stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  min-height: 140px;
+  padding: 24px;
+  border-radius: 16px;
+  border-top: 3px solid var(--accent);
+  background: linear-gradient(
+    145deg,
+    #142238,
+    #0d1626
+  );
+  box-shadow: 0 4px 16px #00000015;
+}
+
+.stat-card.high {
+  border-top-color: var(--danger);
+  border-left-width: 1px;
+}
+
+.stat-card.medium {
+  border-top-color: var(--warning);
+  border-left-width: 1px;
+}
+
+.stat-card p {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.stat-card h2 {
+  font-size: 38px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Enhanced panels */
+
+.panel {
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px #00000015;
+  scroll-margin-top: 24px;
+}
+
+.panel h2 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.muted {
+  overflow-wrap: anywhere;
+}
+
+/* Upload interface */
+
+.upload-area {
+  padding: 40px 24px;
+  border-radius: 14px;
+  background: #0a1423;
+}
+
+.upload-area:hover,
+.upload-area:focus-within {
+  border-color: var(--accent);
+  background: #0c1b2d;
+}
+
+.upload-area h3 {
+  font-size: 20px;
+}
+
+input[type="file"] {
+  width: 100%;
+  max-width: 340px;
+}
+
+input[type="file"]::file-selector-button {
+  background: #18364a;
+  border-color: #28536b;
+  color: #67e8f9;
+  min-height: 44px;
+}
+
+/* Improved interactive buttons */
+
+.primary-button {
+  min-height: 46px;
+  padding: 14px 28px;
+  border-radius: 10px;
+  background: #22d3ee;
+  box-shadow: 0 4px 12px #22d3ee15;
+}
+
+.secondary-button {
+  min-height: 40px;
+  border-radius: 9px;
+  font-weight: 600;
+}
+
+.primary-button:active:not(:disabled),
+.secondary-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Improved security reports */
+
+.result-summary span {
+  border-radius: 10px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.finding-card {
+  border-left: 3px solid #475569;
+  border-radius: 12px;
+  padding: 22px;
+  overflow-wrap: anywhere;
+}
+
+.finding-card:has(.severity.high) {
+  border-left-color: var(--danger);
+}
+
+.finding-card:has(.severity.medium) {
+  border-left-color: var(--warning);
+}
+
+.severity {
+  border-radius: 20px;
+  padding: 6px 12px;
+}
+
+/* Enhanced history table */
+
+.table-wrapper {
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+table {
+  min-width: 760px;
+}
+
+th {
+  background: #101e30;
+  padding: 16px;
+}
+
+td {
+  padding: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+td:nth-child(2) {
+  max-width: 240px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+tbody tr:nth-child(even) {
+  background: #ffffff03;
+}
+
+tbody tr:hover {
+  background: #172b40;
+}
+
+.actions button {
+  min-height: 36px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.actions .delete-button:hover:not(:disabled) {
+  background: #ef444420;
+}
+
+.empty-state {
+  color: var(--text-secondary);
+  background: #0a1423;
+}
+
+footer {
+  color: var(--text-secondary);
+}
+
+/* Quick navigation - for upcoming JSX update */
+
+.quick-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.quick-nav a {
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #0f1829;
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.quick-nav a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Tablet responsiveness */
+
+@media (max-width: 1000px) {
+  .dashboard {
+    padding: 24px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .panel {
+    padding: 24px;
+  }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+  .dashboard {
+    padding: 14px;
+  }
+
+  .header {
+    padding: 20px;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .header h1 {
+    font-size: 30px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .stats-grid {
+    gap: 12px;
+  }
+
+  .stat-card {
+    min-height: 110px;
+    padding: 16px;
+  }
+
+  .stat-card h2 {
+    font-size: 30px;
+  }
+
+  .stat-card p {
+    font-size: 12px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .panel h2 {
+    font-size: 19px;
+  }
+
+  .upload-area {
+    padding: 28px 12px;
+  }
+
+  .primary-button {
+    width: 100%;
+  }
+
+  .section-heading {
+    flex-wrap: wrap;
+  }
+
+  .quick-nav {
+    gap: 8px;
+  }
+
+  .quick-nav a {
+    flex: 1;
+    text-align: center;
+    font-size: 12px;
+    padding: 10px;
+  }
+
+  .result-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .result-summary span {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .finding-card {
+    padding: 16px;
+  }
+}
+
+/* Small mobile screens */
+
+@media (max-width: 360px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
   }
 }
