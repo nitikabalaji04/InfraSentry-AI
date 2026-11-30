@@ -467,3 +467,96 @@ The detailed testing report, including test scenarios, input data, expected resu
 ### Day 12 Outcome
 
 Successfully established an automated testing framework for InfraSentry AI and validated the implemented backend, database, security scanner and analytics functionalities with 26 passing test cases.
+
+## Phase 1 – Day 14: November Development Review
+
+### Current Project Status
+
+InfraSentry AI has completed its initial functional prototype with an integrated frontend, backend, database and rule-based infrastructure security scanner.
+
+### Current Technology Stack
+
+- Python
+- FastAPI and Uvicorn
+- SQLite
+- React and Vite
+- JavaScript and CSS
+- Pytest
+- Git and GitHub
+
+Checkov, Trivy and AI-powered analysis are planned for future development.
+
+### Completed Features
+
+- File upload and validation
+- Unique filename generation and local file storage
+- Rule-based Dockerfile and Terraform security scanning
+- Security finding classification and remediation recommendations
+- SQLite database integration
+- Scan history and CRUD operations
+- REST APIs and security analytics
+- Interactive frontend dashboard
+- Frontend and backend integration
+- Responsive UI for desktop, tablet and mobile
+- Basic performance and accessibility improvements
+- Automated unit and API testing
+
+### Testing Summary
+
+During Day 12, all 26 automated test cases passed successfully. During Day 13, the enhanced dashboard and responsive layouts were visually verified. Comprehensive security testing and performance benchmarking remain pending.
+
+### Installation and Execution
+
+Prerequisites: Python, Node.js, npm and Git.
+
+Clone the repository:
+
+```bash
+git clone https://github.com/nitikabalaji04/InfraSentry-AI.git
+cd InfraSentry-AI
+```
+
+Create and activate the virtual environment on Windows:
+
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+Start the backend:
+
+```bash
+uvicorn app.main:app --reload --app-dir backend
+```
+
+Open a separate terminal and start the frontend:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Application: http://localhost:5173
+
+API documentation: http://127.0.0.1:8000/docs
+
+Run automated tests from the project root:
+
+```bash
+python -m pytest tests -v
+```
+
+### December Development Roadmap
+
+| Timeline | Planned Development |
+|---|---|
+| December 1–7 | Advanced scanning rules, scanning tool evaluation and risk scoring |
+| December 8–14 | AI-powered explanations and remediation recommendations |
+| December 15–21 | Report export, filtering and authentication |
+| December 22–31 | Security enhancements, regression testing and deployment preparation |
+
+### November Development Outcome
+
+The project has progressed from initial environment setup to a working infrastructure security scanning application. The next development phase will focus on advanced security intelligence, AI integration, reliability and deployment readiness.
